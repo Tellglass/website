@@ -1,37 +1,52 @@
 # Tellglass website
 
-Public site for Tellglass. Full fork of the Sting9 TanStack Start site, rebranded.
+Public site built with **CodeIgniter 4**. It renders pages and calls the separate Tellglass **API** over HTTP.
+
+This is not the React/TanStack fork. That archive (if present) lives in `../website-react-archive` and can be deleted once you no longer need it.
 
 ## Stack
 
-- TanStack Start + React 19
-- Vite + Tailwind CSS v4
-- Paraglide i18n (`en`, `de`, `fr`)
+- CodeIgniter 4
+- Views + CSS (`public/assets/css/tellglass.css`) matching the Sting9 light slate/amber look (Merriweather + Inter)
+- No local database — submissions and stats come from the API
 
-## API
-
-Client calls go through [`src/lib/api.ts`](src/lib/api.ts).
+## Configure
 
 ```bash
-# optional local override
-VITE_API_BASE_URL=http://localhost:8080 pnpm dev
+cp env.example .env
+# api.baseURL = https://api.tellglass.org
+# app.baseURL = https://tellglass.org/
+php spark key:generate
 ```
 
-Default production base: `https://api.tellglass.org`.
+Local defaults in `.env`:
 
-## Develop
+- site: `http://localhost:8081/`
+- API: `http://localhost:8080`
+
+## Run
 
 ```bash
-pnpm install
-pnpm dev
+# terminal 1 — API
+cd ../api && php spark serve --host localhost --port 8080
+
+# terminal 2 — website
+cd ../website && php spark serve --host localhost --port 8081
 ```
 
-## Branding
+Open http://localhost:8081
 
-- Product name: Tellglass
-- Logo: `public/tellglass-logo.jpg`
-- Domains (placeholders): `tellglass.org`, `api.tellglass.org`
+## Pages
 
-## Attribution
+| Path | Purpose |
+| --- | --- |
+| `/` | Home + live stats snapshot |
+| `/submit/email` | Email submission form → `POST /api/v1/submissions` |
+| `/submit/sms` | SMS submission form |
+| `/stats` | Stats + leaderboard |
+| `/about` | Project blurb |
+| `/contact` | Contact + submit inbox |
 
-Derived from the Sting9 Research Initiative site (CC BY-NC-SA 4.0).
+## Deploy
+
+Point the web root at `public/`. Set `api.baseURL` to the live API host.
