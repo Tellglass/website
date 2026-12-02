@@ -21,6 +21,7 @@ cp env.example .env
 # app.baseURL = https://tellglass.org/
 # api.baseURL = https://api.tellglass.org
 php spark key:generate
+git clone https://github.com/Tellglass/cdn.git public/cdn
 npm install
 npm run build:css
 ```
@@ -30,6 +31,8 @@ Local defaults in `.env`:
 - site: `http://localhost:8081/`
 - API: `http://localhost:8080`
 
+`public/cdn` is gitignored. It is a clone of [Tellglass/cdn](https://github.com/Tellglass/cdn); production serves the same files from `https://cdn.tellglass.org/` via Cloudflare R2.
+
 ## Run
 
 ```bash
@@ -37,18 +40,27 @@ Local defaults in `.env`:
 cd ../api && php spark serve --host localhost --port 8080
 
 # terminal 2 — website
-cd ../ci4site && php spark serve --host localhost --port 8081
+cd ../website && php spark serve --host localhost --port 8081
 ```
 
 Open http://localhost:8081
 
-Rebuild CSS after view class changes:
+Rebuild CSS after view class changes (writes into the CDN working tree):
 
 ```bash
 npm run build:css
 # or
 npm run watch:css
 ```
+
+Then commit and push **inside** `public/cdn` so R2 updates. Prefer CDN first, then app, when adding new asset paths.
+
+## CDN assets
+
+- Helper: `cdn_url('css/app.css')` — development → `/cdn/...`, production → `https://cdn.tellglass.org/...`
+- Config: `App::$cdnBaseURL = 'https://cdn.tellglass.org/'`
+- Layout under `public/cdn/`: `css/`, `js/`, `img/` (logo, favicons, web-app icons)
+- Always use `cdn_url(...)` in views — do not hardcode `/cdn/` or the CDN host
 
 ## Pages
 
@@ -90,8 +102,8 @@ content/
 
 ## Deploy
 
-Point the web root at `public/`. Set `api.baseURL` to the live API host. Run `npm run build:css` in CI or before deploy so `public/assets/css/app.css` is present.
+Point the web root at `public/`. Set `api.baseURL` to the live API host. Ensure `public/cdn` is cloned on the server (or rely on production `cdn_url()` → `https://cdn.tellglass.org/`). Run `npm run build:css` and push the CDN repo so `css/app.css` is on R2 before or with the app deploy.
 
 ## Branding
 
-Sting9 names, emails, and domains were renamed to Tellglass (`tellglass.org`, `@tellglass.org`, `api.tellglass.org`). Social profile hrefs are placeholders (`#`) until Tellglass accounts exist. Logo file: `public/tellglass-logo.webp`.
+Sting9 names, emails, and domains were renamed to Tellglass (`tellglass.org`, `@tellglass.org`, `api.tellglass.org`, `cdn.tellglass.org`). Social profile hrefs are placeholders (`#`) until Tellglass accounts exist. Logo file: `cdn/img/tellglass-logo.webp`.

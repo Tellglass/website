@@ -14,7 +14,7 @@
                     <div class="absolute inset-0 bg-amber-500 rounded-full blur-xl opacity-20"></div>
                     <div class="relative bg-white p-4 rounded-full shadow-lg">
                         <img
-                            src="<?= base_url('tellglass-logo.webp') ?>"
+                            src="<?= cdn_url('img/tellglass-logo.webp') ?>"
                             alt="Tellglass Logo"
                             class="w-24 h-24 object-contain"
                         >

@@ -25,16 +25,16 @@ $pageKeywords = ! empty($metaKeywords)
     <meta name="keywords" content="<?= esc($pageKeywords, 'attr') ?>">
     <meta name="apple-mobile-web-app-title" content="Tellglass">
 
-    <link rel="icon" type="image/png" href="<?= base_url('favicon-96x96.png') ?>" sizes="96x96">
-    <link rel="icon" type="image/svg+xml" href="<?= base_url('favicon.svg') ?>">
-    <link rel="shortcut icon" href="<?= base_url('favicon.ico') ?>">
-    <link rel="apple-touch-icon" sizes="180x180" href="<?= base_url('apple-touch-icon.png') ?>">
+    <link rel="icon" type="image/png" href="<?= cdn_url('img/favicon-96x96.png') ?>" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="<?= cdn_url('img/favicon.svg') ?>">
+    <link rel="shortcut icon" href="<?= cdn_url('img/favicon.ico') ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= cdn_url('img/apple-touch-icon.png') ?>">
     <link rel="manifest" href="<?= base_url('site.webmanifest') ?>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <link rel="stylesheet" href="<?= cdn_url('css/app.css') ?>">
     <?= $this->renderSection('head') ?>
 </head>
 <body>
@@ -44,7 +44,7 @@ $pageKeywords = ! empty($metaKeywords)
 
     <?= $this->include('partials/footer') ?>
 
-    <script src="<?= base_url('assets/js/app.js') ?>"></script>
+    <script src="<?= cdn_url('js/app.js') ?>"></script>
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>

@@ -87,6 +87,9 @@ php_errors.log
 node_modules/
 package-lock.json
 
+# CDN assets live in a separate repo cloned here
+/public/cdn
+
 #-------------------------
 # Composer
 #-------------------------

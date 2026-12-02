@@ -2,8 +2,8 @@
   "name": "tellglass-ci4site",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -i ./assets/src/input.css -o ./public/assets/css/app.css --minify",
-    "watch:css": "tailwindcss -i ./assets/src/input.css -o ./public/assets/css/app.css --watch"
+    "build:css": "tailwindcss -i ./assets/src/input.css -o ./public/cdn/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./assets/src/input.css -o ./public/cdn/css/app.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.19",

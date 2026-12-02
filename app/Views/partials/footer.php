@@ -51,7 +51,7 @@ $contactEmails = [
             <div class="lg:col-span-2">
                 <div class="flex items-center gap-3 mb-4">
                     <img
-                        src="<?= base_url('tellglass-logo.webp') ?>"
+                        src="<?= cdn_url('img/tellglass-logo.webp') ?>"
                         alt="Tellglass Logo"
                         class="w-12 h-12 object-contain bg-white rounded-lg p-1"
                     >

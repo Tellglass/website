@@ -60,7 +60,7 @@ $currentLang = $languageConfig[$currentLocale] ?? $languageConfig['en'];
             <!-- Logo -->
             <a href="<?= locale_url('') ?>" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
                 <img
-                    src="<?= base_url('tellglass-logo.webp') ?>"
+                    src="<?= cdn_url('img/tellglass-logo.webp') ?>"
                     alt="Tellglass Logo"
                     class="w-10 h-10 object-contain"
                 >
@@ -158,7 +158,7 @@ $currentLang = $languageConfig[$currentLocale] ?? $languageConfig['en'];
     <div class="flex items-center justify-between p-6 border-b border-slate-200">
         <div class="flex items-center gap-3">
             <img
-                src="<?= base_url('tellglass-logo.webp') ?>"
+                src="<?= cdn_url('img/tellglass-logo.webp') ?>"
                 alt="Tellglass Logo"
                 class="w-10 h-10 object-contain"
             >

@@ -19,6 +19,16 @@ class App extends BaseConfig
     public string $baseURL = 'http://localhost:8080/';
 
     /**
+     * --------------------------------------------------------------------------
+     * CDN Base URL
+     * --------------------------------------------------------------------------
+     *
+     * Production URL for static assets synced from the Tellglass/cdn repo to R2.
+     * Development still serves the local clone under public/cdn via cdn_url().
+     */
+    public string $cdnBaseURL = 'https://cdn.tellglass.org/';
+
+    /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
      * If you want to accept multiple Hostnames, set this.
      *
