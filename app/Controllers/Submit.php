@@ -6,108 +6,112 @@ use App\Libraries\ApiClient;
 
 class Submit extends BaseController
 {
-    public function index()
-    {
-        return redirect()->to('/submit/email');
-    }
-
     public function email(): string
     {
-        return view('submit/email', [
-            'title'   => 'Submit email — Tellglass',
-            'success' => false,
-            'error'   => null,
-            'old'     => [],
+        return $this->render('submit/email', [
+            'title'   => 'Submit Email',
+            'success' => session()->getFlashdata('submit_success') ? true : false,
+            'error'   => session()->getFlashdata('submit_error'),
+            'old'     => session()->getFlashdata('old') ?? [],
         ]);
     }
 
     public function emailPost()
     {
-        $payload = [
-            'type'               => 'email',
-            'content'            => (string) $this->request->getPost('content'),
-            'submitter_email'    => trim((string) $this->request->getPost('submitter_email')) ?: null,
-            'submitter_nickname' => trim((string) $this->request->getPost('submitter_nickname')) ?: null,
-            'metadata'           => array_filter([
-                'from'    => trim((string) $this->request->getPost('from')) ?: null,
-                'to'      => trim((string) $this->request->getPost('to')) ?: null,
-                'subject' => trim((string) $this->request->getPost('subject')) ?: null,
-                'date'    => trim((string) $this->request->getPost('date')) ?: null,
-            ]),
-        ];
-
-        return $this->handleSubmission($payload, 'submit/email', 'Submit email — Tellglass');
+        return $this->handleSubmission('email');
     }
 
     public function sms(): string
     {
-        return view('submit/sms', [
-            'title'   => 'Submit SMS — Tellglass',
-            'success' => false,
-            'error'   => null,
-            'old'     => [],
+        return $this->render('submit/sms', [
+            'title'   => 'Submit SMS',
+            'success' => session()->getFlashdata('submit_success') ? true : false,
+            'error'   => session()->getFlashdata('submit_error'),
+            'old'     => session()->getFlashdata('old') ?? [],
         ]);
     }
 
     public function smsPost()
     {
-        $payload = [
-            'type'               => 'sms',
-            'content'            => (string) $this->request->getPost('content'),
-            'submitter_email'    => trim((string) $this->request->getPost('submitter_email')) ?: null,
-            'submitter_nickname' => trim((string) $this->request->getPost('submitter_nickname')) ?: null,
-            'metadata'           => array_filter([
-                'phone_number' => trim((string) $this->request->getPost('phone_number')) ?: null,
-                'date'         => trim((string) $this->request->getPost('date')) ?: null,
-            ]),
-        ];
-
-        return $this->handleSubmission($payload, 'submit/sms', 'Submit SMS — Tellglass');
+        return $this->handleSubmission('sms');
     }
 
-    /**
-     * @param array<string, mixed> $payload
-     */
-    private function handleSubmission(array $payload, string $view, string $title)
+    private function handleSubmission(string $type)
     {
-        $content = (string) ($payload['content'] ?? '');
-        if (mb_strlen(trim($content)) < 10) {
-            return view($view, [
-                'title'   => $title,
-                'success' => false,
-                'error'   => 'Message content must be at least 10 characters.',
-                'old'     => $this->request->getPost() ?: [],
-            ]);
+        $content = trim((string) $this->request->getPost('content'));
+        $old     = $this->request->getPost() ?? [];
+
+        if (strlen($content) < 10) {
+            return redirect()->to(locale_url('submit/' . $type))
+                ->with('submit_error', 'Content must be at least 10 characters.')
+                ->with('old', $old);
         }
 
-        // Drop null optional fields for a clean JSON body.
-        if ($payload['submitter_email'] === null) {
-            unset($payload['submitter_email']);
+        $payload = [
+            'type'    => $type,
+            'content' => $content,
+        ];
+
+        $email = trim((string) $this->request->getPost('submitter_email'));
+        $nick  = trim((string) $this->request->getPost('submitter_nickname'));
+        if ($email !== '') {
+            $payload['submitter_email'] = $email;
         }
-        if ($payload['submitter_nickname'] === null) {
-            unset($payload['submitter_nickname']);
-        }
-
-        $api  = new ApiClient();
-        $resp = $api->post('/api/v1/submissions', $payload);
-
-        if (! $resp['ok']) {
-            $message = $resp['body']['message'] ?? 'Submission failed. Please try again.';
-
-            return view($view, [
-                'title'   => $title,
-                'success' => false,
-                'error'   => $message,
-                'old'     => $this->request->getPost() ?: [],
-            ]);
+        if ($nick !== '') {
+            $payload['submitter_nickname'] = $nick;
         }
 
-        return view($view, [
-            'title'      => $title,
-            'success'    => true,
-            'error'      => null,
-            'old'        => [],
-            'submission' => $resp['body'],
-        ]);
+        $metadata = [];
+        if ($type === 'email') {
+            foreach (['from', 'to', 'subject', 'date'] as $field) {
+                $val = trim((string) $this->request->getPost($field));
+                if ($val !== '') {
+                    $metadata[$field] = $val;
+                }
+            }
+            $attachments = trim((string) $this->request->getPost('attachments'));
+            if ($attachments !== '') {
+                $metadata['attachments'] = array_values(array_filter(array_map('trim', explode(',', $attachments))));
+            }
+        } else {
+            $phone = trim((string) $this->request->getPost('phoneNumber'));
+            if ($phone !== '') {
+                $metadata['phone_number'] = $phone;
+            }
+            $date = trim((string) $this->request->getPost('date'));
+            if ($date !== '') {
+                $metadata['date'] = $date;
+            }
+        }
+
+        $urls = trim((string) $this->request->getPost('urls'));
+        if ($urls !== '') {
+            $metadata['urls'] = array_values(array_filter(array_map('trim', explode(',', $urls))));
+        }
+
+        if ($metadata !== []) {
+            $payload['metadata'] = $metadata;
+        }
+
+        try {
+            $api  = new ApiClient();
+            $resp = $api->post('/api/v1/submissions', $payload);
+            if (! $resp['ok']) {
+                $message = is_array($resp['body'])
+                    ? (string) ($resp['body']['message'] ?? 'Failed to submit')
+                    : 'Failed to submit';
+
+                return redirect()->to(locale_url('submit/' . $type))
+                    ->with('submit_error', $message)
+                    ->with('old', $old);
+            }
+        } catch (\Throwable $e) {
+            return redirect()->to(locale_url('submit/' . $type))
+                ->with('submit_error', $e->getMessage())
+                ->with('old', $old);
+        }
+
+        return redirect()->to(locale_url('submit/' . $type))
+            ->with('submit_success', true);
     }
 }

@@ -8,17 +8,21 @@ class Stats extends BaseController
 {
     public function index(): string
     {
-        $api = new ApiClient();
-        $statsResp = $api->get('/api/v1/stats');
-        $boardResp = $api->get('/api/v1/leaderboard');
+        $stats = null;
 
-        return view('stats', [
-            'title'       => 'Statistics — Tellglass',
-            'stats'       => $statsResp['ok'] ? ($statsResp['body']['statistics'] ?? null) : null,
-            'leaderboard' => $boardResp['ok'] ? ($boardResp['body']['leaderboard'] ?? []) : [],
-            'error'       => (! $statsResp['ok'] && ! $boardResp['ok'])
-                ? 'Could not reach the Tellglass API.'
-                : null,
+        try {
+            $api  = new ApiClient();
+            $resp = $api->get('/api/v1/stats');
+            if ($resp['ok'] && is_array($resp['body']['statistics'] ?? null)) {
+                $stats = $resp['body']['statistics'];
+            }
+        } catch (\Throwable $e) {
+            // Render empty state
+        }
+
+        return $this->render('stats', [
+            'title' => t('stats_title'),
+            'stats' => $stats,
         ]);
     }
 }

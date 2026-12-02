@@ -82,6 +82,12 @@ php_errors.log
 /phpunit
 
 #-------------------------
+# Node / frontend
+#-------------------------
+node_modules/
+package-lock.json
+
+#-------------------------
 # Composer
 #-------------------------
 #vendor/

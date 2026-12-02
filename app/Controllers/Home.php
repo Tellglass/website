@@ -8,7 +8,7 @@ class Home extends BaseController
 {
     public function index(): string
     {
-        $stats = null;
+        $stats       = null;
         $leaderboard = [];
 
         try {
@@ -25,11 +25,10 @@ class Home extends BaseController
             // Homepage still renders when API is down.
         }
 
-        return view('home', [
+        return $this->render('home', [
             'title'       => 'Tellglass',
             'stats'       => $stats,
-            'leaderboard' => array_slice($leaderboard, 0, 5),
-            'submitEmail' => config('Tellglass')->submitEmail,
+            'leaderboard' => $leaderboard,
         ]);
     }
 }

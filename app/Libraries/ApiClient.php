@@ -55,7 +55,7 @@ class ApiClient
         ];
 
         if ($payload !== null) {
-            $json = json_encode($payload);
+            $json      = json_encode($payload);
             $headers[] = 'Content-Type: application/json';
             $opts[CURLOPT_HTTPHEADER] = $headers;
             $opts[CURLOPT_POSTFIELDS] = $json;
