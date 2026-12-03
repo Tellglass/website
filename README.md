@@ -100,6 +100,7 @@ Locale variants: prefix with `/de` or `/fr` (e.g. `/de/about`).
 
 - `app/Views/layouts/main.php` — Header + Footer once
 - Partials: `partials/header`, `partials/footer`, `partials/home/*`
+- Language dropdown: owned only by `partials/header.php` (inline script). Do not re-bind `[data-lang-toggle]` in `cdn/js/app.js` — a second handler opens then re-hides the menu while leaving the chevron rotated (looked like a Firefox-only failure).
 - Language files: `app/Language/{en,de,fr}/Site.php`
 - Config: `app/Config/Tellglass.php` (`api.baseURL`, `submitEmail`)
 - Client: `app/Libraries/ApiClient.php`

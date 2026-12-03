@@ -228,9 +228,10 @@ $currentLang = $languageConfig[$currentLocale] ?? $languageConfig['en'];
         if (e.key === 'Escape') setMenu(false);
     });
 
-    // Language selector dropdown
+    // Language selector dropdown (sole owner — do not also bind in cdn/js/app.js)
     var langRoot = document.querySelector('[data-lang-selector]');
-    if (langRoot) {
+    if (langRoot && !langRoot.dataset.langBound) {
+        langRoot.dataset.langBound = '1';
         var toggle = langRoot.querySelector('[data-lang-toggle]');
         var menu = langRoot.querySelector('[data-lang-menu]');
         var chevron = langRoot.querySelector('[data-lang-chevron]');
@@ -240,11 +241,15 @@ $currentLang = $languageConfig[$currentLocale] ?? $languageConfig['en'];
             if (chevron) chevron.classList.toggle('rotate-180', open);
         };
         toggle.addEventListener('click', function (e) {
+            e.preventDefault();
             e.stopPropagation();
             setLang(menu.classList.contains('hidden'));
         });
         document.addEventListener('click', function (e) {
             if (!langRoot.contains(e.target)) setLang(false);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') setLang(false);
         });
     }
 })();
