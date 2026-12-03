@@ -1,18 +1,8 @@
-# Only apply if mod_headers is active
+# Security headers (CI4 SecureHeaders filter is off; covers app + static)
 <IfModule mod_headers.c>
-  # Enforce HTTPS (only if you're using HTTPS!)
-  <If "%{HTTPS} == 'on'">
-    #Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-  </If>
-
-  Header set Connection keep-alive
-
-  # Additional protections (also set by CI4 SecureHeaders on app responses)
   Header set X-Frame-Options "DENY"
-  Header set X-XSS-Protection "1; mode=block"
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "same-origin"
-  Header set X-Permitted-Cross-Domain-Policies "none"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
 
@@ -23,118 +13,38 @@
   RewriteRule .* - [F,L]
 </IfModule>
 
-# Block path traversal in the URI (must be inside RewriteEngine On)
-# See also rules inside the main rewrite block below.
-
-# Sensitive extensions / names — cheap 403 before PHP boots
-<FilesMatch "(?i)\.(env|envi|gitignore|gitattributes|htaccess|htpasswd|json|lock|yml|yaml|sql|bak|old|dist|ini|log|pem|key|cfg|cnf|swp|swo|orig|save|tmp|temp|phar|zip|tar|gz|tgz|7z|rar|bz2|xz|toml|conf|ovpn|hcl|xml|properties)$">
+# Sensitive files that must never be served from the docroot
+<FilesMatch "(?i)\.(env|htaccess|htpasswd|sql|bak|pem|key|log)$">
   Require all denied
 </FilesMatch>
 
-# Dotfiles / dot-dirs (covers .aws, .git, .ssh, .docker, .vscode, .env*, .DS_Store, …)
+# Dotfiles / dot-dirs (.env, .git, .aws, …)
 <FilesMatch "^\.">
   Require all denied
 </FilesMatch>
 
-# Explicit allow for public well-known files that scanners/clients need
-<Files "security.txt">
-  Require all granted
-</Files>
-<Files "assetlinks.json">
-  Require all granted
-</Files>
-<Files "security.txt.php">
-  Require all granted
-</Files>
-<Files "sitemap.xml">
-  Require all granted
-</Files>
-
-# Windows / IIS / misc junk often probed
-<FilesMatch "(?i)^(web\.config|desktop\.ini|thumbs\.db)$">
-  Require all denied
-</FilesMatch>
-
-RedirectMatch 403 (?i)^/\.git
-RedirectMatch 403 (?i)^/\.svn
-RedirectMatch 403 (?i)^/\.hg
-RedirectMatch 403 (?i)^/\.bzr
-
-# Optional: disable directory listing
+# Disable directory listing
 Options -Indexes
 
-RewriteRule ^\.well-known/security\.txt$ /.well-known/security.txt.php [L]
-
 # ----------------------------------------------------------------------
-# Rewrite engine
+# Rewrite engine (CodeIgniter 4)
 # ----------------------------------------------------------------------
-
-# Turning on the rewrite engine is necessary for the following rules and features.
-# FollowSymLinks must be enabled for this to work.
 <IfModule mod_rewrite.c>
     Options +FollowSymlinks
     RewriteEngine On
     RewriteBase /
-
-    # Path traversal / encoded dots (logs: .., %2e%2e, ....//, laravel../)
-    RewriteCond %{THE_REQUEST} (\.\./|\.\.\\|%2e%2e|%252e%252e|\.\.;) [NC,OR]
-    RewriteCond %{REQUEST_URI} (\.\.|%2e%2e|%252e) [NC]
-    RewriteRule ^ - [F,L]
-
-    # Last resort block for .env even if FilesMatch is bypassed somehow
-    RewriteRule (^|/)\.env - [F,L]
-
-    # PHP-CGI / query-string RCE probes seen in logs (allow_url_include, auto_prepend_file, -d flags)
-    RewriteCond %{QUERY_STRING} (?:allow_url_include|auto_prepend_file|php://|zlib://|data://|expect://|file://|phar://|input) [NC,OR]
-    RewriteCond %{QUERY_STRING} (?:\%ADD\+|\%ADd\+|\-d\+|call_user_func|invokefunction|think\\) [NC]
-    RewriteRule ^ - [F,L]
-
-    # Common scanner / exploit paths — 403 at Apache so they never boot CI4
-    # (logs: wp-*, phpmyadmin, phpinfo, actuator, telescope, xmlrpc, phpunit eval-stdin, …)
-    #RewriteRule (?i)^(?:wp-admin|wp-content|wp-includes|wordpress|wp-login\.php|xmlrpc\.php)(/|$) - [F,L]
-    RewriteRule (?i)^(?:phpmyadmin|pma|myadmin|mysql|adminer|phpinfo(?:\.php)?|info\.php|test\.php|pinfo\.php|_phpinfo\.php|php_info\.php|php-info\.php)(/|$) - [F,L]
-    RewriteRule (?i)^(?:actuator|telescope|_profiler|graphql|swagger|swagger-ui|webjars/swagger|api-docs)(/|$) - [F,L]
-    RewriteRule (?i)^(?:cgi-bin|vendor/phpunit|eval-stdin\.php|shell\.php|c99\.php|r57\.php|alfa\.php|webshell)(/|$) - [F,L]
-    RewriteRule (?i)^(?:\.aws|\.ssh|\.docker|\.kube|\.vscode|\.svn|\.git)(/|$) - [F,L]
-    RewriteRule (?i)^(?:docker-compose|Dockerfile|terraform\.tfstate|composer\.(json|lock)|package(-lock)?\.json|yarn\.lock)(/|$) - [F,L]
-    RewriteRule (?i)^(?:autodiscover|owa|hudson|jenkins|manager/html|jmx-console|solr)(/|$) - [F,L]
-    RewriteRule (?i)^(?:config\.php|configuration\.php|settings\.php|appsettings|secrets\.(yml|yaml|json)|credentials\.(yml|yaml|json)|database\.sql|backup\.sql)(/|$) - [F,L]
-    RewriteRule (?i)^(?:storage/logs|laravel\.log|ignition|\_ignition)(/|$) - [F,L]
-
-    # Archive / backup dump probes (34.14.83.80 — disrupted.city.sql, *.zip, *.tar.gz, backups/, …)
-    # Keep prefixes narrow — do NOT match real routes like /webhooks/*, /city/old, /vote/site
-    RewriteRule (?i)\.(?:zip|tar|tgz|gz|7z|rar|bz2|xz|sql\.gz|tar\.gz|backup\.zip)$ - [F,L]
-    RewriteRule (?i)^(?:backups?/|dumps?/|public_html\.|htdocs\.|www\.tar|website\.|files\.zip|data\.zip|html\.zip|web\.zip|site\.tar|old\.zip|release\.zip|backup[-_]|dump[-_]|backup\.sql|dump\.sql) - [F,L]
-    RewriteRule (?i)(?:^|/)disrupted\.city\.(?:sql|sql\.gz|tgz|tar\.gz|zip|backup\.zip|sql\.bak)(/|$) - [F,L]
-
-    # Ops / AI tooling / cloud config paths still hitting CI as 404 in that scan
-    RewriteRule (?i)^(?:prometheus\.yml|alertmanager\.yml|redis\.conf|rabbitmq\.conf|grafana\.ini|wg0\.conf|client\.ovpn|passwd-s3fs|OAI_CONFIG_LIST|aider\.conf\.yml|nuget\.config|gradle\.properties|settings\.xml|Jenkinsfile)(/|$) - [F,L]
-    RewriteRule (?i)^(?:homeassistant/|grafana/|etc/dovecot/|config/secrets|config/configuration|config/custom-environment|config/local\.json|variables\.pkrvars|secrets\.pkrvars) - [F,L]
-    RewriteRule (?i)^(?:@fs/|__vite_rsc_findSourceMapURL) - [F,L]
-
-    # /server-status + /server-info: do NOT forbid here.
-    # httpd.conf <Location> already does Require ip 127.0.0.1 / ::1.
-    # Bypass CI so localhost monitoring hits mod_status / mod_info.
-    RewriteCond %{REQUEST_URI} ^/server-status$
-    RewriteRule ^ - [L]
-    RewriteCond %{REQUEST_URI} ^/server-info$
-    RewriteRule ^ - [L]
-    RewriteCond %{REQUEST_URI} ^/webalizer$
-    RewriteRule ^ - [L]
 
     # Redirect Trailing Slashes...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
-    # Rewrite "www.example.com -> example.com"
+    # Rewrite "www.example.com -> example.com" over HTTPS
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
-    # Checks to see if the user is attempting to access a valid file,
-    # such as an image or css document, if this isn't true it sends the
-    # request to the front controller, index.php
+    # Send non-file/non-dir requests to the front controller
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^([\s\S]*)$ index.php/$1 [L,NC,QSA]
@@ -145,10 +55,7 @@ RewriteRule ^\.well-known/security\.txt$ /.well-known/security.txt.php [L]
 </IfModule>
 
 <IfModule !mod_rewrite.c>
-    # If we don't have mod_rewrite installed, all 404's
-    # can be sent to index.php, and everything works as normal.
     ErrorDocument 404 index.php
 </IfModule>
 
-# We should always hide Sensitive Information
 ServerSignature Off

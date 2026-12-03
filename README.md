@@ -75,7 +75,7 @@ Then commit and push **inside** `public/cdn` so R2 updates. Prefer CDN first, th
 | `/privacy`, `/terms`, `/security` | Localized markdown |
 | `/stats` | Live dataset statistics |
 | `/research` | Research hub |
-| `/research/api-docs` | Swagger UI → `/api-docs.json` |
+| `/research/api-docs` | Swagger UI → public OpenAPI file `/api-docs.json` |
 | `/submit/email`, `/submit/sms` | Submissions → `POST /api/v1/submissions` |
 | `/learn` | Course selector |
 | `/learn/individuals`, `/learn/professionals` | Course hubs |
@@ -109,6 +109,10 @@ content/
   courses/individuals|professionals/metadata.json
   courses/individuals|professionals/*.md
 ```
+
+## Security (public/.htaccess)
+
+Lean CI4 front-controller rules plus light hardening: security headers, TRACE/TRACK forbid, deny of dotfiles and a short sensitive extension list (`env`, `htaccess`, `htpasswd`, `sql`, `bak`, `pem`, `key`, `log`). Public static files such as `/api-docs.json` are served normally (no blanket `*.json` deny). Scanner/honeypot path blocks from other projects are not used here.
 
 ## Deploy
 
