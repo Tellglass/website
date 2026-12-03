@@ -16,10 +16,11 @@ class Pages extends BaseController
     public function contact(): string
     {
         return $this->render('pages/contact', [
-            'title'   => t('contact_title'),
-            'success' => false,
-            'error'   => null,
-            'old'     => [],
+            'title'       => t('contact_title'),
+            'description' => t('contact_subtitle'),
+            'success'     => false,
+            'error'       => null,
+            'old'         => [],
         ]);
     }
 

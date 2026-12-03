@@ -5,15 +5,16 @@
  * Optional view vars: $title, $description, $metaKeywords
  * Optional sections:  head (extra <head> tags), scripts (extra scripts before </body>)
  */
-$siteName    = 'Tellglass';
+$siteName     = 'Tellglass';
 $defaultTitle = "Tellglass Research Initiative - Building the World's Most Comprehensive Anti-Phishing Dataset";
-$pageTitle   = ! empty($title) ? $title . ' | ' . $siteName : $defaultTitle;
-$pageDesc    = ! empty($description)
-    ? $description
-    : 'Open-source phishing and smishing detection dataset. Submit suspicious emails and SMS to help train AI models with 99.9% accuracy. Free dataset under ODC-BY-NC license.';
+$defaultDesc  = 'Open-source phishing and smishing dataset. Submit suspicious emails and SMS to train AI detection models. Free under ODC-BY-NC.';
+$pageTitle    = ! empty($title) ? $title . ' | ' . $siteName : $defaultTitle;
+$pageDesc     = seo_truncate(! empty($description) ? $description : $defaultDesc);
 $pageKeywords = ! empty($metaKeywords)
     ? $metaKeywords
     : 'phishing, smishing, scam detection, AI dataset, open source, cybersecurity, fraud prevention';
+$canonicalUrl = canonical_url();
+$ogImageUrl   = base_url('og-image.png');
 ?>
 <!DOCTYPE html>
 <html lang="<?= esc(current_locale(), 'attr') ?>">
@@ -21,9 +22,22 @@ $pageKeywords = ! empty($metaKeywords)
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= esc($pageTitle) ?></title>
-    <meta name="description" content="<?= esc($pageDesc, 'attr') ?>">
-    <meta name="keywords" content="<?= esc($pageKeywords, 'attr') ?>">
+    <meta name="description" content="<?= esc($pageDesc) ?>">
+    <meta name="keywords" content="<?= esc($pageKeywords) ?>">
     <meta name="apple-mobile-web-app-title" content="Tellglass">
+    <link rel="canonical" href="<?= esc($canonicalUrl) ?>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= esc($siteName) ?>">
+    <meta property="og:title" content="<?= esc($pageTitle) ?>">
+    <meta property="og:description" content="<?= esc($pageDesc) ?>">
+    <meta property="og:url" content="<?= esc($canonicalUrl) ?>">
+    <meta property="og:image" content="<?= esc($ogImageUrl) ?>">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= esc($pageTitle) ?>">
+    <meta name="twitter:description" content="<?= esc($pageDesc) ?>">
+    <meta name="twitter:image" content="<?= esc($ogImageUrl) ?>">
 
     <link rel="icon" type="image/png" href="<?= cdn_url('img/favicon-96x96.png') ?>" sizes="96x96">
     <link rel="icon" type="image/svg+xml" href="<?= cdn_url('img/favicon.svg') ?>">

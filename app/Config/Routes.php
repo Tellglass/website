@@ -5,6 +5,8 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
+$routes->get('sitemap.xml', 'Sitemap::index');
+
 $registerSiteRoutes = static function (RouteCollection $routes): void {
     $routes->get('/', 'Home::index');
 

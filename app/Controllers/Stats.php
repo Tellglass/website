@@ -21,8 +21,9 @@ class Stats extends BaseController
         }
 
         return $this->render('stats', [
-            'title' => t('stats_title'),
-            'stats' => $stats,
+            'title'       => t('stats_title'),
+            'description' => t('stats_description'),
+            'stats'       => $stats,
         ]);
     }
 }

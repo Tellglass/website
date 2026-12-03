@@ -70,6 +70,39 @@ if (! function_exists('switch_locale_url')) {
     }
 }
 
+if (! function_exists('canonical_url')) {
+    /**
+     * Absolute preferred URL for the current request (no query string).
+     */
+    function canonical_url(): string
+    {
+        $path = implode('/', service('uri')->getSegments());
+
+        return $path === '' ? site_url('/') : site_url($path);
+    }
+}
+
+if (! function_exists('seo_truncate')) {
+    /**
+     * Truncate SEO text to a max length without cutting mid-word when possible.
+     */
+    function seo_truncate(string $text, int $max = 155): string
+    {
+        $text = trim(preg_replace('/\s+/u', ' ', $text) ?? $text);
+        if (mb_strlen($text) <= $max) {
+            return $text;
+        }
+
+        $slice = mb_substr($text, 0, $max - 1);
+        $break = mb_strrpos($slice, ' ');
+        if ($break !== false && $break > (int) ($max * 0.6)) {
+            $slice = mb_substr($slice, 0, $break);
+        }
+
+        return rtrim($slice, '.,;: ') . '…';
+    }
+}
+
 if (! function_exists('svg_icon')) {
     function svg_icon(string $name, string $class = 'w-5 h-5'): string
     {

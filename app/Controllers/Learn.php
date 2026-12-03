@@ -42,9 +42,10 @@ class Learn extends BaseController
         }
 
         return $this->render('learn/hub', [
-            'title'    => $meta['title'] ?? ucfirst($courseId),
-            'course'   => $meta,
-            'courseId' => $courseId,
+            'title'       => $meta['title'] ?? ucfirst($courseId),
+            'description' => (string) ($meta['description'] ?? ''),
+            'course'      => $meta,
+            'courseId'    => $courseId,
         ]);
     }
 
@@ -58,11 +59,16 @@ class Learn extends BaseController
 
         $title = $chapter['frontmatter']['title']
             ?? ($chapter['meta']['title'] ?? $slug);
+        $description = (string) (
+            $chapter['frontmatter']['description']
+            ?? ($chapter['meta']['description'] ?? '')
+        );
 
         return $this->render('learn/chapter', [
-            'title'    => $title,
-            'chapter'  => $chapter,
-            'courseId' => $courseId,
+            'title'       => $title,
+            'description' => $description,
+            'chapter'     => $chapter,
+            'courseId'    => $courseId,
         ]);
     }
 }

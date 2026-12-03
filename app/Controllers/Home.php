@@ -26,7 +26,6 @@ class Home extends BaseController
         }
 
         return $this->render('home', [
-            'title'       => 'Tellglass',
             'stats'       => $stats,
             'leaderboard' => $leaderboard,
         ]);

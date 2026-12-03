@@ -9,10 +9,11 @@ class Submit extends BaseController
     public function email(): string
     {
         return $this->render('submit/email', [
-            'title'   => 'Submit Email',
-            'success' => session()->getFlashdata('submit_success') ? true : false,
-            'error'   => session()->getFlashdata('submit_error'),
-            'old'     => session()->getFlashdata('old') ?? [],
+            'title'       => 'Submit Email',
+            'description' => t('submit_email_description'),
+            'success'     => session()->getFlashdata('submit_success') ? true : false,
+            'error'       => session()->getFlashdata('submit_error'),
+            'old'         => session()->getFlashdata('old') ?? [],
         ]);
     }
 
@@ -24,10 +25,11 @@ class Submit extends BaseController
     public function sms(): string
     {
         return $this->render('submit/sms', [
-            'title'   => 'Submit SMS',
-            'success' => session()->getFlashdata('submit_success') ? true : false,
-            'error'   => session()->getFlashdata('submit_error'),
-            'old'     => session()->getFlashdata('old') ?? [],
+            'title'       => 'Submit SMS',
+            'description' => t('submit_sms_description'),
+            'success'     => session()->getFlashdata('submit_success') ? true : false,
+            'error'       => session()->getFlashdata('submit_error'),
+            'old'         => session()->getFlashdata('old') ?? [],
         ]);
     }
 
