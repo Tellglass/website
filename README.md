@@ -80,7 +80,7 @@ Then commit and push **inside** `public/cdn` so R2 updates. Prefer CDN first, th
 | `/learn` | Course selector |
 | `/learn/individuals`, `/learn/professionals` | Course hubs |
 | `/learn/.../{slug}` | Chapter pages (24 chapters) |
-| `/sitemap.xml` | Dynamic XML sitemap (all locales + learn chapters) |
+| `/sitemap.xml` | Dynamic XML sitemap (sitemaps.org protocol; all locales + learn chapters) |
 
 Locale variants: prefix with `/de` or `/fr` (e.g. `/de/about`).
 
@@ -89,6 +89,7 @@ Locale variants: prefix with `/de` or `/fr` (e.g. `/de/about`).
 - Shared head in `app/Views/layouts/main.php`: shortened meta description (≤155), `rel=canonical`, Open Graph (`og:title`, `og:description`, `og:image`, `og:url`, `og:type`, `og:site_name`), and Twitter Card tags
 - Helpers: `canonical_url()`, `seo_truncate()` in `app/Helpers/tellglass_helper.php`
 - Share image: `public/og-image.png` (1200×630); regenerate with `php scripts/generate-og-image.php`
+- Sitemap (`app/Controllers/Sitemap.php`): UTF-8 `urlset` with schema location, entity-escaped `<loc>`, accurate `<lastmod>` (content/view mtime, not generation time), and `xhtml:link` hreflang + `x-default` alternates; omits invented `changefreq`/`priority`
 - Crawlers: `public/robots.txt` lists `Sitemap: https://tellglass.org/sitemap.xml`
 - Controllers may pass `$description` (and `$title`) for page-specific meta; Learn hubs/chapters use course metadata
 
