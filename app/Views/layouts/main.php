@@ -50,6 +50,13 @@ $ogImageUrl   = base_url('og-image.png');
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="<?= cdn_url('css/app.css') ?>">
     <?= $this->renderSection('head') ?>
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "znh0e9i35f");
+    </script>
 </head>
 <body>
     <?= $this->include('partials/header') ?>
