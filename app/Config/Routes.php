@@ -12,6 +12,7 @@ $registerSiteRoutes = static function (RouteCollection $routes): void {
 
     $routes->get('about', 'Pages::about');
     $routes->get('contact', 'Pages::contact');
+    $routes->post('contact', 'Pages::contactPost');
     $routes->get('partners', 'Pages::partners');
     $routes->get('dataset', 'Pages::dataset');
     $routes->get('license', 'Pages::license');

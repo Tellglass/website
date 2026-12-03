@@ -186,7 +186,7 @@ $selectedUrgency = (string) ($old['urgency'] ?? 'normal');
                         role="alert"
                     ><?= $error ? esc($error) : '' ?></div>
 
-                    <form id="contact-form" method="post" action="<?= locale_url('contact') ?>" data-mock-form data-success-target="#contact-success" data-hide-on-success="#contact-page" class="space-y-6">
+                    <form id="contact-form" method="post" action="<?= locale_url('contact') ?>" class="space-y-6">
                         <?= function_exists('csrf_field') ? csrf_field() : '' ?>
 
                         <!-- Name and Email -->
@@ -414,10 +414,15 @@ $selectedUrgency = (string) ($old['urgency'] ?? 'normal');
             credentials: 'same-origin'
         })
             .then(function (res) {
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                page.classList.add('hidden');
-                success.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return res.json().catch(function () { return null; }).then(function (body) {
+                    if (!res.ok) {
+                        var msg = (body && body.message) ? body.message : ('HTTP ' + res.status);
+                        throw new Error(msg);
+                    }
+                    page.classList.add('hidden');
+                    success.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
             })
             .catch(function (err) {
                 errorBox.textContent = err.message || 'Error';
