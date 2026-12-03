@@ -55,6 +55,8 @@ npm run watch:css
 
 Then commit and push **inside** `public/cdn` so R2 updates. Prefer CDN first, then app, when adding new asset paths.
 
+Firefox DevTools may show a harmless “Declaration dropped” for Tailwind Preflight’s `-webkit-text-size-adjust` (Safari/iOS only). That is expected vendor-prefix noise, not a site bug.
+
 ## CDN assets
 
 - Helper: `cdn_url('css/app.css')` — development → `/cdn/...`, production → `https://cdn.tellglass.org/...`
