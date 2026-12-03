@@ -70,7 +70,7 @@ Firefox DevTools may show a harmless “Declaration dropped” for Tailwind Pref
 | Path | Purpose |
 | --- | --- |
 | `/` | Home (hero, live stats, leaderboard, how it works, impact, threats) |
-| `/about` | Mission, approach, roadmap |
+| `/about` | Name story (tell/glass), mission, approach, roadmap; EN/DE/FR in `app/Language/*/Site.php` (`about_story_p1`–`p3`) |
 | `/contact` | Contact form — real `POST /contact` (JSON/`flash`); success UI only after HTTP OK. Do **not** mark with `data-mock-form` (that CDN helper fakes success and caused the old “success + 404” bug). Inbox delivery not wired yet. |
 | `/partners` | Partnership application — still `data-mock-form` fake success in `cdn/js/app.js`; POST route not wired yet |
 | `/dataset` | Dataset access / schema / examples |

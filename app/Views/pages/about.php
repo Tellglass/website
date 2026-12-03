@@ -59,12 +59,14 @@ $involved = [
                     </div>
                 </div>
 
-                <h1 class="text-hero font-bold text-slate-900 mb-6">
+                <h1 class="text-hero font-bold text-slate-900 mb-10">
                     <?= esc(t('about_title')) ?>
                 </h1>
-                <p class="text-body-lg text-slate-600 leading-relaxed mb-8">
-                    <?= esc(t('about_tagline')) ?>
-                </p>
+                <div class="max-w-3xl mx-auto text-left space-y-6 text-xl md:text-2xl text-slate-700 leading-relaxed">
+                    <p><?= esc(t('about_story_p1')) ?></p>
+                    <p><?= esc(t('about_story_p2')) ?></p>
+                    <p class="text-lg md:text-xl text-slate-600"><?= esc(t('about_story_p3')) ?></p>
+                </div>
             </div>
         </div>
     </section>

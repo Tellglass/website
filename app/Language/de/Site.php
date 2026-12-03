@@ -3,7 +3,10 @@
 return [
     'example_message' => 'Guten Tag {username}',
     'about_title' => 'Über Tellglass',
-    'about_tagline' => 'Benannt nach dem legendären Schwert aus Der Herr der Ringe, das blau leuchtet wenn Gefahr naht, beleuchtet Tellglass die Bedrohungen, die sich in Ihrem Posteingang verstecken.',
+    'about_tagline' => 'Ein Tell ist das kleine Zeichen, das eine Lüge verrät. Glass ist das, wodurch man hindurchschaut.',
+    'about_story_p1' => 'Ein Tell ist das kleine Zeichen, das eine Lüge verrät: ein Wort, das nicht passt, ein Link, der um einen Buchstaben danebenliegt, eine Eile, die eine echte Bank nicht nutzen würde. Glass ist das, wodurch man hindurchschaut. Man sieht den Fehler, ohne ihn berühren zu müssen.',
+    'about_story_p2' => 'Tellglass ist eine öffentliche Scheibe für genau diese Nachrichten. Menschen leiten die Phishing-Mail, die gefälschte SMS und den Betrug weiter, und das Projekt bewahrt die Lektion, nachdem persönliche Daten entfernt wurden. Ein bernsteinfarbener Strich im Zeichen ist dieser Fehler. Die Scheibe ist die Sammlung. Jede neue Nachricht macht die nächste leichter zu erkennen.',
+    'about_story_p3' => 'Tellglass führt die öffentliche Sammlungsarbeit weiter, die von der Sting9 Research Initiative begonnen wurde. Es ist ein eigenständiges Projekt unter eigenem Namen und nicht das Original.',
     'about_mission_title' => 'Unsere Mission',
     'about_mission_text' => 'Die Tellglass Forschungsinitiative erstellt den weltweit umfassendsten Open-Source-Dataset von Phishing-, Smishing- und Betrugsnachrichten, um KI-Modelle zu trainieren, die bösartige Kommunikation mit 99,9% Genauigkeit erkennen können. Durch die Kombination von Community-Beiträgen mit bestehenden Datasetsn schaffen wir eine leistungsstarke Ressource, um Milliarden von Nutzern vor digitalem Betrug zu schützen.',
     'about_problem_title' => 'Das Problem',

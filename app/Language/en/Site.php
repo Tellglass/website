@@ -3,7 +3,10 @@
 return [
     'example_message' => 'Hello world {username}',
     'about_title' => 'About Tellglass',
-    'about_tagline' => 'Named after the legendary sword from Lord of the Rings that glows blue when danger is near, Tellglass illuminates the threats hiding in your inbox.',
+    'about_tagline' => 'A tell is the small sign that gives a lie away. Glass is what you look through.',
+    'about_story_p1' => 'A tell is the small sign that gives a lie away: a word that does not fit, a link that is one letter off, a hurry that a real bank would not use. Glass is what you look through. You can see the flaw, and you do not have to touch it.',
+    'about_story_p2' => 'Tellglass is a public pane for those messages. People forward the phishing mail, the fake text, and the scam, and the project keeps the lesson after the personal details are removed. One amber stroke in the mark is that flaw. The pane is the collection. Each new message makes the next one easier to recognize.',
+    'about_story_p3' => 'Tellglass continues the public collection work begun by the Sting9 Research Initiative. It is a separate project, under its own name, and it is not the original.',
     'about_mission_title' => 'Our Mission',
     'about_mission_text' => 'The Tellglass Research Initiative is building the world\'s most comprehensive open-source dataset of phishing, smishing, and scam messages to train AI models capable of detecting malicious communications with 99.9% accuracy. By combining community contributions with existing datasets, we\'re creating a powerful resource to protect billions of users from digital deception.',
     'about_problem_title' => 'The Problem',

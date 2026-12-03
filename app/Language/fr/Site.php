@@ -3,7 +3,10 @@
 return [
     'example_message' => 'Bonjour le monde {username}',
     'about_title' => 'À propos de Tellglass',
-    'about_tagline' => 'Nommé d\'après l\'épée légendaire du Seigneur des Anneaux qui brille en bleu lorsque le danger approche, Tellglass illumine les menaces qui se cachent dans votre boîte de réception.',
+    'about_tagline' => 'Un tell est le petit signe qui trahit un mensonge. Glass, c\'est ce à travers quoi l\'on regarde.',
+    'about_story_p1' => 'Un tell est le petit signe qui trahit un mensonge : un mot qui ne convient pas, un lien décalé d\'une lettre, une précipitation qu\'une vraie banque n\'utiliserait pas. Glass, c\'est ce à travers quoi l\'on regarde. On voit le défaut, sans avoir à le toucher.',
+    'about_story_p2' => 'Tellglass est une vitre publique pour ces messages. Les gens transfèrent le mail de phishing, le faux SMS et l\'escroquerie, et le projet conserve la leçon une fois les détails personnels retirés. Un trait ambre dans la marque, c\'est ce défaut. La vitre, c\'est la collection. Chaque nouveau message rend le suivant plus facile à reconnaître.',
+    'about_story_p3' => 'Tellglass poursuit le travail de collecte publique commencé par la Sting9 Research Initiative. C\'est un projet distinct, sous son propre nom, et ce n\'est pas l\'original.',
     'about_mission_title' => 'Notre Mission',
     'about_mission_text' => 'L\'Initiative de Recherche Tellglass construit le plus grand dataset open-source au monde de messages de phishing, smishing et d\'escroqueries pour entraîner des modèles d\'IA capables de détecter les communications malveillantes avec une précision de 99,9%. En combinant les contributions de la communauté avec les datasets existants, nous créons une ressource puissante pour protéger des milliards d\'utilisateurs contre la tromperie numérique.',
     'about_problem_title' => 'Le Problème',
