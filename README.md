@@ -61,7 +61,8 @@ Firefox DevTools may show a harmless “Declaration dropped” for Tailwind Pref
 
 - Helper: `cdn_url('css/app.css')` — development → `/cdn/...`, production → `https://cdn.tellglass.org/...`
 - Config: `App::$cdnBaseURL = 'https://cdn.tellglass.org/'`
-- Layout under `public/cdn/`: `css/`, `js/`, `img/` (logo, favicons, web-app icons)
+- Layout under `public/cdn/`: `css/`, `js/`, `img/` (logo, favicons 16/32/ico, apple-touch-icon, android-chrome 192/512)
+- Site manifest: `public/site.webmanifest` → CDN android-chrome icons; layout head uses `cdn_url('img/favicon-*.png')` etc.
 - Always use `cdn_url(...)` in views — do not hardcode `/cdn/` or the CDN host
 
 ## Pages

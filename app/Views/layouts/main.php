@@ -39,8 +39,8 @@ $ogImageUrl   = base_url('og-image.png');
     <meta name="twitter:description" content="<?= esc($pageDesc) ?>">
     <meta name="twitter:image" content="<?= esc($ogImageUrl) ?>">
 
-    <link rel="icon" type="image/png" href="<?= cdn_url('img/favicon-96x96.png') ?>" sizes="96x96">
-    <link rel="icon" type="image/svg+xml" href="<?= cdn_url('img/favicon.svg') ?>">
+    <link rel="icon" type="image/png" href="<?= cdn_url('img/favicon-16x16.png') ?>" sizes="16x16">
+    <link rel="icon" type="image/png" href="<?= cdn_url('img/favicon-32x32.png') ?>" sizes="32x32">
     <link rel="shortcut icon" href="<?= cdn_url('img/favicon.ico') ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= cdn_url('img/apple-touch-icon.png') ?>">
     <link rel="manifest" href="<?= base_url('site.webmanifest') ?>">
