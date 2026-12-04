@@ -10,7 +10,7 @@ Bitte lesen Sie diese Bedingungen sorgfältig durch, bevor Sie die Plattform der
 
 Durch den Zugriff auf oder die Nutzung der Tellglass Research Initiative Website (Tellglass.org), das Einreichen von Nachrichten oder den Zugriff auf unseren Datensatz oder unsere API erklären Sie sich mit diesen Nutzungsbedingungen ("Bedingungen") einverstanden. Wenn Sie diesen Bedingungen nicht zustimmen, nutzen Sie bitte unsere Dienste nicht.
 
-Diese Bedingungen stellen eine rechtsverbindliche Vereinbarung zwischen Ihnen und nlsio LLC (Statusänderung geplant), dem Betreiber der Tellglass Forschungsinitiative, dar.
+Diese Bedingungen stellen eine rechtsverbindliche Vereinbarung zwischen Ihnen und der Tellglass Forschungsinitiative dar.
 
 ---
 
@@ -26,7 +26,7 @@ Die Tellglass Forschungsinitiative bietet eine Plattform für:
 
 ### Datenhosting
 
-Alle Daten werden auf Upsun-Infrastruktur in der Schweiz gehostet und unterliegen den Schweizer Datenschutzgesetzen und -vorschriften.
+Alle Daten werden auf privat betriebener Infrastruktur in Belgien gehostet und unterliegen der DSGVO sowie dem belgischen Datenschutzrecht.
 
 ---
 
@@ -76,7 +76,7 @@ Sie versichern, dass Sie das Recht haben, die Inhalte einzureichen und diese Liz
 
 ### 4.3 Website-Inhalte
 
-Alle Inhalte auf der Tellglass-Website (Text, Grafiken, Logos, Design) sind Eigentum von nlsio LLC oder seinen Lizenzgebern und durch Urheberrechts- und Markengesetze geschützt. Sie dürfen Website-Inhalte ohne Erlaubnis nicht kopieren, reproduzieren oder verbreiten, außer für persönliche, nicht-kommerzielle Nutzung.
+Alle Inhalte auf der Tellglass-Website (Text, Grafiken, Logos, Design) sind Eigentum der Tellglass Forschungsinitiative oder ihrer Lizenzgeber und durch Urheberrechts- und Markengesetze geschützt. Sie dürfen Website-Inhalte ohne Erlaubnis nicht kopieren, reproduzieren oder verbreiten, außer für persönliche, nicht-kommerzielle Nutzung.
 
 ---
 
@@ -89,7 +89,7 @@ Wir sind dem Schutz Ihrer Privatsphäre verpflichtet. Bitte lesen Sie unsere Dat
 - ✓ Wir verfolgen nicht, wer Nachrichten einreicht
 - ✓ Alle persönlichen Informationen werden vor der Speicherung automatisch geschwärzt
 - ✓ Einreichungen sind standardmäßig anonym
-- ✓ Wir entsprechen der DSGVO und den Schweizer Datenschutzgesetzen
+- ✓ Wir entsprechen der DSGVO und dem belgischen Datenschutzrecht
 
 ---
 
@@ -111,7 +111,7 @@ Wir geben KEINE GARANTIEN, weder ausdrücklich noch stillschweigend, einschließ
 
 ## 7. Haftungsbeschränkung
 
-**IM MAXIMAL GESETZLICH ZULÄSSIGEN UMFANG HAFTEN nlsio LLC UND DIE Tellglass FORSCHUNGSINITIATIVE NICHT FÜR:**
+**IM MAXIMAL GESETZLICH ZULÄSSIGEN UMFANG HAFTET DIE Tellglass FORSCHUNGSINITIATIVE NICHT FÜR:**
 
 - Indirekte, zufällige, besondere, Folge- oder Strafschäden
 - Verlust von Gewinnen, Daten oder Geschäftsmöglichkeiten
@@ -126,7 +126,7 @@ In Rechtsordnungen, die den Ausschluss bestimmter Garantien oder die Haftungsbes
 
 ## 8. Freistellung
 
-Sie erklären sich damit einverstanden, nlsio LLC, die Tellglass Forschungsinitiative und ihre leitenden Angestellten, Direktoren, Mitarbeiter und Vertreter von allen Ansprüchen, Schäden, Verlusten, Haftungen und Kosten (einschließlich Anwaltsgebühren) freizustellen, die entstehen aus:
+Sie erklären sich damit einverstanden, die Tellglass Forschungsinitiative sowie ihre Betreiber, Mitwirkenden und Vertreter von allen Ansprüchen, Schäden, Verlusten, Haftungen und Kosten (einschließlich Anwaltsgebühren) freizustellen, die entstehen aus:
 
 - Ihrer Nutzung unserer Dienste
 - Ihrer Verletzung dieser Bedingungen
@@ -150,13 +150,13 @@ Die Kündigung berührt nicht zuvor gewährte Lizenzen für eingereichte Inhalte
 
 ## 10. Anwendbares Recht und Gerichtsstand
 
-Diese Bedingungen unterliegen den Gesetzen der Schweiz und werden in Übereinstimmung mit diesen ausgelegt, ohne Berücksichtigung von Kollisionsnormen.
+Diese Bedingungen unterliegen den Gesetzen Belgiens und werden in Übereinstimmung mit diesen ausgelegt, ohne Berücksichtigung von Kollisionsnormen.
 
-Alle Streitigkeiten, die aus diesen Bedingungen oder Ihrer Nutzung der Tellglass-Dienste entstehen, unterliegen der ausschließlichen Zuständigkeit der Gerichte der Schweiz.
+Alle Streitigkeiten, die aus diesen Bedingungen oder Ihrer Nutzung der Tellglass-Dienste entstehen, unterliegen der ausschließlichen Zuständigkeit der Gerichte Belgiens.
 
 ### Datenschutzbehörde
 
-Bei Datenschutzbedenken können Sie sich an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden.
+Bei Datenschutzbedenken können Sie sich an die belgische Datenschutzbehörde (APD/GBA) wenden: [autoriteprotectiondonnees.be](https://www.autoriteprotectiondonnees.be) / [gegevensbeschermingsautoriteit.be](https://www.gegevensbeschermingsautoriteit.be).
 
 ---
 
@@ -180,5 +180,4 @@ Wenn Sie Fragen zu diesen Nutzungsbedingungen haben, kontaktieren Sie uns bitte:
 **Rechtliches:** [legal@Tellglass.org](mailto:legal@Tellglass.org)
 
 Tellglass Forschungsinitiative
-Betrieben von nlsio LLC
-Daten gehostet in der Schweiz
+Daten gehostet in Belgien

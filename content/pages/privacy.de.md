@@ -21,7 +21,7 @@ Wir entsprechen der DSGVO, CCPA und internationalen Datenschutzvorschriften.
 
 ## 1. Wer wir sind
 
-Die Tellglass Forschungsinitiative wird von nlsio LLC (Statusänderung geplant) betrieben. Wir erstellen den weltweit umfassendsten Open-Source-Datensatz von Phishing- und Smishing-Nachrichten, um KI-Modelle zur Erkennung bösartiger Kommunikation zu trainieren.
+Die Tellglass Forschungsinitiative ist ein unabhängiges Forschungsprojekt, das den weltweit umfassendsten Open-Source-Datensatz von Phishing- und Smishing-Nachrichten erstellt, um KI-Modelle zur Erkennung bösartiger Kommunikation zu trainieren.
 
 **Kontakt:** [hello@Tellglass.org](mailto:hello@Tellglass.org)
 **Datenschutzbeauftragter:** [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
@@ -93,7 +93,7 @@ Grundlegende technische Daten werden nur verwendet für:
 
 ### Datenhosting
 
-Alle Daten werden auf Upsun-Infrastruktur in der Schweiz gehostet und profitieren von den starken Schweizer Datenschutzgesetzen.
+Alle Daten werden auf privat betriebener Infrastruktur in Belgien gehostet und unterliegen der DSGVO sowie dem belgischen Datenschutzrecht.
 
 ### Sicherheitsmaßnahmen:
 
@@ -156,7 +156,7 @@ E-Mail: [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
 
 ## 8. Internationale Datenübertragungen
 
-Unsere Daten werden in der Schweiz gehostet und außerhalb der Schweiz nicht übertragen, außer wenn sie über unsere API von autorisierten Forschern weltweit abgerufen werden. Da alle Daten anonymisiert sind, stellen internationale Übertragungen keine Datenschutzrisiken dar.
+Unsere Daten werden in Belgien gehostet und außerhalb Belgiens nicht übertragen, außer wenn sie über unsere API von autorisierten Forschern weltweit abgerufen werden. Da alle Daten anonymisiert sind, stellen internationale Übertragungen keine Datenschutzrisiken dar.
 
 ---
 
@@ -184,4 +184,3 @@ Wenn Sie Fragen zu dieser Datenschutzrichtlinie oder unseren Datenpraktiken habe
 **Datenschutzbeauftragter:** [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
 
 Tellglass Forschungsinitiative
-Betrieben von nlsio LLC

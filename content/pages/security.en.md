@@ -82,7 +82,7 @@ Our commitment to protecting your privacy and securing the platform.
 
 ### Infrastructure Security
 
-- **Swiss Hosting:** All data hosted on Upsun infrastructure in Switzerland, benefiting from strong data protection laws
+- **Belgian Hosting:** All data hosted on privately operated infrastructure in Belgium, subject to GDPR and Belgian data protection law
 - **Encryption in Transit:** TLS 1.3 encryption for all connections (HTTPS only, no HTTP)
 - **Encryption at Rest:** PostgreSQL database with full-disk encryption and encrypted backups
 - **Network Security:** Firewall protection, DDoS mitigation, and intrusion detection systems

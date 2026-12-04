@@ -21,7 +21,7 @@ We comply with GDPR, CCPA, and international privacy regulations.
 
 ## 1. Who We Are
 
-Tellglass Research Initiative is operated by nlsio LLC (change of status planned). We are building the world's most comprehensive open-source dataset of phishing and smishing messages to train AI models for detecting malicious communications.
+Tellglass Research Initiative is an independent research project building the world's most comprehensive open-source dataset of phishing and smishing messages to train AI models for detecting malicious communications.
 
 **Contact:** [hello@Tellglass.org](mailto:hello@Tellglass.org)
 **Data Protection Officer:** [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
@@ -93,7 +93,7 @@ Basic technical data is used only to:
 
 ### Data Hosting
 
-All data is hosted on Upsun infrastructure in the Switzerland region, benefiting from Switzerland's strong data protection laws.
+All data is hosted on privately operated infrastructure in Belgium, subject to GDPR and Belgian data protection law.
 
 ### Security Measures:
 
@@ -156,7 +156,7 @@ Email: [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
 
 ## 8. International Data Transfers
 
-Our data is hosted in Switzerland and is not transferred outside of Switzerland except when accessed via our API by authorized researchers worldwide. Since all data is anonymized, international transfers do not pose privacy risks.
+Our data is hosted in Belgium and is not transferred outside of Belgium except when accessed via our API by authorized researchers worldwide. Since all data is anonymized, international transfers do not pose privacy risks.
 
 ---
 
@@ -184,4 +184,3 @@ If you have questions about this Privacy Policy or our data practices, please co
 **Privacy Officer:** [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
 
 Tellglass Research Initiative
-Operated by nlsio LLC

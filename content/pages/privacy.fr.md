@@ -21,7 +21,7 @@ Nous respectons le RGPD, le CCPA et les réglementations internationales sur la 
 
 ## 1. Qui Sommes-Nous
 
-Tellglass Research Initiative est exploité par nlsio LLC (changement de statut prévu). Nous construisons le plus grand ensemble de données open-source au monde de messages de phishing et smishing pour entraîner des modèles d'IA à détecter les communications malveillantes.
+Tellglass Research Initiative est un projet de recherche indépendant qui construit le plus grand ensemble de données open-source au monde de messages de phishing et smishing pour entraîner des modèles d'IA à détecter les communications malveillantes.
 
 **Contact :** [hello@Tellglass.org](mailto:hello@Tellglass.org)
 **Délégué à la Protection des Données :** [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
@@ -93,7 +93,7 @@ Les données techniques de base sont utilisées uniquement pour :
 
 ### Hébergement des Données
 
-Toutes les données sont hébergées sur l'infrastructure Upsun dans la région Suisse, bénéficiant des lois strictes de la Suisse sur la protection des données.
+Toutes les données sont hébergées sur une infrastructure opérée en privé en Belgique, soumise au RGPD et au droit belge de la protection des données.
 
 ### Mesures de Sécurité :
 
@@ -156,7 +156,7 @@ E-mail : [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
 
 ## 8. Transferts Internationaux de Données
 
-Nos données sont hébergées en Suisse et ne sont pas transférées hors de Suisse, sauf lorsqu'elles sont consultées via notre API par des chercheurs autorisés dans le monde entier. Comme toutes les données sont anonymisées, les transferts internationaux ne présentent pas de risques pour la vie privée.
+Nos données sont hébergées en Belgique et ne sont pas transférées hors de Belgique, sauf lorsqu'elles sont consultées via notre API par des chercheurs autorisés dans le monde entier. Comme toutes les données sont anonymisées, les transferts internationaux ne présentent pas de risques pour la vie privée.
 
 ---
 
@@ -184,4 +184,3 @@ Si vous avez des questions sur cette Politique de Confidentialité ou nos pratiq
 **Responsable de la Confidentialité :** [privacy@Tellglass.org](mailto:privacy@Tellglass.org)
 
 Tellglass Research Initiative
-Exploité par nlsio LLC

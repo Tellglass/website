@@ -10,7 +10,7 @@ Please read these terms carefully before using the Tellglass Research Initiative
 
 By accessing or using the Tellglass Research Initiative website (Tellglass.org), submitting messages, or accessing our dataset or API, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use our services.
 
-These Terms constitute a legally binding agreement between you and nlsio LLC (change of status planned), the operator of the Tellglass Research Initiative.
+These Terms constitute a legally binding agreement between you and the Tellglass Research Initiative.
 
 ---
 
@@ -26,7 +26,7 @@ Tellglass Research Initiative provides a platform for:
 
 ### Data Hosting
 
-All data is hosted on Upsun infrastructure in the Switzerland region, subject to Swiss data protection laws and regulations.
+All data is hosted on privately operated infrastructure in Belgium, subject to GDPR and Belgian data protection law.
 
 ---
 
@@ -76,7 +76,7 @@ You represent that you have the right to submit the content and grant these lice
 
 ### 4.3 Website Content
 
-All content on the Tellglass website (text, graphics, logos, design) is owned by nlsio LLC or its licensors and is protected by copyright and trademark laws. You may not copy, reproduce, or distribute website content without permission, except for personal, non-commercial use.
+All content on the Tellglass website (text, graphics, logos, design) is owned by the Tellglass Research Initiative or its licensors and is protected by copyright and trademark laws. You may not copy, reproduce, or distribute website content without permission, except for personal, non-commercial use.
 
 ---
 
@@ -89,7 +89,7 @@ We are committed to protecting your privacy. Please review our Privacy Policy to
 - ✓ We do not track who submits messages
 - ✓ All personal information is automatically redacted before storage
 - ✓ Submissions are anonymous by default
-- ✓ We comply with GDPR and Swiss data protection laws
+- ✓ We comply with GDPR and Belgian data protection law
 
 ---
 
@@ -111,7 +111,7 @@ We make NO WARRANTIES, express or implied, including but not limited to:
 
 ## 7. Limitation of Liability
 
-**TO THE MAXIMUM EXTENT PERMITTED BY LAW, nlsio LLC AND THE Tellglass RESEARCH INITIATIVE SHALL NOT BE LIABLE FOR:**
+**TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE Tellglass RESEARCH INITIATIVE SHALL NOT BE LIABLE FOR:**
 
 - Any indirect, incidental, special, consequential, or punitive damages
 - Loss of profits, data, or business opportunities
@@ -126,7 +126,7 @@ In jurisdictions that do not allow the exclusion of certain warranties or limita
 
 ## 8. Indemnification
 
-You agree to indemnify, defend, and hold harmless nlsio LLC, Tellglass Research Initiative, and their officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from:
+You agree to indemnify, defend, and hold harmless the Tellglass Research Initiative and its operators, contributors, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from:
 
 - Your use of our services
 - Your violation of these Terms
@@ -150,13 +150,13 @@ Termination does not affect previously granted licenses for submitted content or
 
 ## 10. Governing Law and Jurisdiction
 
-These Terms shall be governed by and construed in accordance with the laws of Switzerland, without regard to its conflict of law provisions.
+These Terms shall be governed by and construed in accordance with the laws of Belgium, without regard to its conflict of law provisions.
 
-Any disputes arising from these Terms or your use of Tellglass services shall be subject to the exclusive jurisdiction of the courts of Switzerland.
+Any disputes arising from these Terms or your use of Tellglass services shall be subject to the exclusive jurisdiction of the courts of Belgium.
 
 ### Data Protection Authority
 
-For data protection concerns, you may contact the Swiss Federal Data Protection and Information Commissioner (FDPIC).
+For data protection concerns, you may contact the Belgian Data Protection Authority (APD/GBA) at [autoriteprotectiondonnees.be](https://www.autoriteprotectiondonnees.be) / [gegevensbeschermingsautoriteit.be](https://www.gegevensbeschermingsautoriteit.be).
 
 ---
 
@@ -180,5 +180,4 @@ If you have questions about these Terms of Service, please contact us:
 **Legal:** [legal@Tellglass.org](mailto:legal@Tellglass.org)
 
 Tellglass Research Initiative
-Operated by nlsio LLC
-Data hosted in Switzerland
+Data hosted in Belgium

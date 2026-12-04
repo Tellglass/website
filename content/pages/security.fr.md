@@ -82,7 +82,7 @@ Notre engagement à protéger votre vie privée et sécuriser la plateforme.
 
 ### Sécurité de l'Infrastructure
 
-- **Hébergement Suisse :** Toutes les données hébergées sur l'infrastructure Upsun en Suisse, bénéficiant de lois strictes sur la protection des données
+- **Hébergement belge :** Toutes les données hébergées sur une infrastructure opérée en privé en Belgique, soumise au RGPD et au droit belge de la protection des données
 - **Chiffrement en Transit :** Chiffrement TLS 1.3 pour toutes les connexions (HTTPS uniquement, pas de HTTP)
 - **Chiffrement au Repos :** Base de données PostgreSQL avec chiffrement complet du disque et sauvegardes chiffrées
 - **Sécurité Réseau :** Protection pare-feu, atténuation DDoS et systèmes de détection d'intrusion

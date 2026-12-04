@@ -82,7 +82,7 @@ Unser Engagement für den Schutz Ihrer Privatsphäre und die Sicherung der Platt
 
 ### Infrastruktursicherheit
 
-- **Schweizer Hosting:** Alle Daten werden auf Upsun-Infrastruktur in der Schweiz gehostet und profitieren von strengen Datenschutzgesetzen
+- **Belgisches Hosting:** Alle Daten werden auf privat betriebener Infrastruktur in Belgien gehostet und unterliegen der DSGVO sowie dem belgischen Datenschutzrecht
 - **Verschlüsselung während der Übertragung:** TLS 1.3-Verschlüsselung für alle Verbindungen (nur HTTPS, kein HTTP)
 - **Verschlüsselung im Ruhezustand:** PostgreSQL-Datenbank mit vollständiger Festplattenverschlüsselung und verschlüsselten Backups
 - **Netzwerksicherheit:** Firewall-Schutz, DDoS-Mitigation und Intrusion-Detection-Systeme

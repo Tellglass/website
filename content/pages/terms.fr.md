@@ -10,7 +10,7 @@ Veuillez lire attentivement ces conditions avant d'utiliser la plateforme Tellgl
 
 En accédant ou en utilisant le site Web de Tellglass Research Initiative (Tellglass.org), en soumettant des messages, ou en accédant à notre ensemble de données ou API, vous acceptez d'être lié par ces Conditions d'Utilisation (« Conditions »). Si vous n'acceptez pas ces Conditions, veuillez ne pas utiliser nos services.
 
-Ces Conditions constituent un accord juridiquement contraignant entre vous et nlsio LLC (changement de statut prévu), l'exploitant de Tellglass Research Initiative.
+Ces Conditions constituent un accord juridiquement contraignant entre vous et Tellglass Research Initiative.
 
 ---
 
@@ -26,7 +26,7 @@ Tellglass Research Initiative fournit une plateforme pour :
 
 ### Hébergement des Données
 
-Toutes les données sont hébergées sur l'infrastructure Upsun dans la région Suisse, soumises aux lois et réglementations suisses sur la protection des données.
+Toutes les données sont hébergées sur une infrastructure opérée en privé en Belgique, soumise au RGPD et au droit belge de la protection des données.
 
 ---
 
@@ -76,7 +76,7 @@ Vous déclarez avoir le droit de soumettre le contenu et d'accorder ces licences
 
 ### 4.3 Contenu du Site Web
 
-Tout le contenu du site Web Tellglass (texte, graphiques, logos, design) appartient à nlsio LLC ou à ses concédants de licence et est protégé par les lois sur le droit d'auteur et les marques. Vous ne pouvez pas copier, reproduire ou distribuer le contenu du site Web sans autorisation, sauf pour un usage personnel et non commercial.
+Tout le contenu du site Web Tellglass (texte, graphiques, logos, design) appartient à Tellglass Research Initiative ou à ses concédants de licence et est protégé par les lois sur le droit d'auteur et les marques. Vous ne pouvez pas copier, reproduire ou distribuer le contenu du site Web sans autorisation, sauf pour un usage personnel et non commercial.
 
 ---
 
@@ -89,7 +89,7 @@ Nous nous engageons à protéger votre vie privée. Veuillez consulter notre Pol
 - ✓ Nous ne suivons pas qui soumet les messages
 - ✓ Toutes les informations personnelles sont automatiquement expurgées avant stockage
 - ✓ Les soumissions sont anonymes par défaut
-- ✓ Nous respectons le RGPD et les lois suisses sur la protection des données
+- ✓ Nous respectons le RGPD et le droit belge de la protection des données
 
 ---
 
@@ -111,7 +111,7 @@ Nous n'offrons AUCUNE GARANTIE, expresse ou implicite, y compris mais sans s'y l
 
 ## 7. Limitation de Responsabilité
 
-**DANS LA MESURE MAXIMALE PERMISE PAR LA LOI, NLSIO LLC ET Tellglass RESEARCH INITIATIVE NE SERONT PAS RESPONSABLES DE :**
+**DANS LA MESURE MAXIMALE PERMISE PAR LA LOI, Tellglass RESEARCH INITIATIVE NE SERA PAS RESPONSABLE DE :**
 
 - Tout dommage indirect, accessoire, spécial, consécutif ou punitif
 - Perte de profits, données ou opportunités commerciales
@@ -126,7 +126,7 @@ Dans les juridictions qui n'autorisent pas l'exclusion de certaines garanties ou
 
 ## 8. Indemnisation
 
-Vous acceptez d'indemniser, de défendre et de dégager de toute responsabilité nlsio LLC, Tellglass Research Initiative et leurs dirigeants, administrateurs, employés et agents contre toute réclamation, dommage, perte, responsabilité et dépense (y compris les frais juridiques) résultant de :
+Vous acceptez d'indemniser, de défendre et de dégager de toute responsabilité Tellglass Research Initiative ainsi que ses opérateurs, contributeurs et agents contre toute réclamation, dommage, perte, responsabilité et dépense (y compris les frais juridiques) résultant de :
 
 - Votre utilisation de nos services
 - Votre violation de ces Conditions
@@ -150,13 +150,13 @@ La résiliation n'affecte pas les licences précédemment accordées pour le con
 
 ## 10. Droit Applicable et Juridiction
 
-Ces Conditions seront régies et interprétées conformément aux lois de la Suisse, sans égard à ses principes de conflits de lois.
+Ces Conditions seront régies et interprétées conformément aux lois de la Belgique, sans égard à ses principes de conflits de lois.
 
-Tout litige découlant de ces Conditions ou de votre utilisation des services Tellglass sera soumis à la juridiction exclusive des tribunaux de Suisse.
+Tout litige découlant de ces Conditions ou de votre utilisation des services Tellglass sera soumis à la juridiction exclusive des tribunaux de Belgique.
 
 ### Autorité de Protection des Données
 
-Pour les questions de protection des données, vous pouvez contacter le Préposé fédéral à la protection des données et à la transparence (PFPDT).
+Pour les questions de protection des données, vous pouvez contacter l'Autorité de protection des données belge (APD/GBA) : [autoriteprotectiondonnees.be](https://www.autoriteprotectiondonnees.be) / [gegevensbeschermingsautoriteit.be](https://www.gegevensbeschermingsautoriteit.be).
 
 ---
 
@@ -180,5 +180,4 @@ Si vous avez des questions sur ces Conditions d'Utilisation, veuillez nous conta
 **Juridique :** [legal@Tellglass.org](mailto:legal@Tellglass.org)
 
 Tellglass Research Initiative
-Exploité par nlsio LLC
-Données hébergées en Suisse
+Données hébergées en Belgique

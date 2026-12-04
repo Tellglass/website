@@ -125,3 +125,7 @@ Point the web root at `public/`. Set `api.baseURL` to the live API host. Ensure 
 ## Branding
 
 Sting9 names, emails, and domains were renamed to Tellglass (`tellglass.org`, `@tellglass.org`, `api.tellglass.org`, `cdn.tellglass.org`). Social profile hrefs are placeholders (`#`) until Tellglass accounts exist. Logo file: `cdn/img/tellglass-logo.webp`.
+
+## Legal / operator
+
+Privacy, terms, and security pages name **Tellglass Research Initiative** as the operator (no LLC). Data is described as hosted on privately operated infrastructure in **Belgium**, under GDPR / Belgian law. Do not reintroduce former Sting9 operator (`nlsio LLC`) or Upsun/Switzerland hosting claims.
