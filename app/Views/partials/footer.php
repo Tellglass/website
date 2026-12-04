@@ -22,7 +22,7 @@ $sections = [
         'title' => t('footer_section_about'),
         'links' => [
             ['label' => t('footer_link_mission'), 'href' => locale_url('about')],
-            ['label' => t('footer_link_partners'), 'href' => locale_url('partners')],
+            //['label' => t('footer_link_partners'), 'href' => locale_url('partners')],
         ],
     ],
     [
@@ -38,7 +38,7 @@ $sections = [
 
 $contactEmails = [
     ['label' => t('footer_contact_research'), 'email' => 'research@tellglass.org'],
-    ['label' => t('footer_contact_partners'), 'email' => 'partners@tellglass.org'],
+    // ['label' => t('footer_contact_partners'), 'email' => 'partners@tellglass.org'],
     ['label' => t('footer_contact_press'), 'email' => 'press@tellglass.org'],
     ['label' => t('footer_contact_general'), 'email' => 'info@tellglass.org'],
 ];
@@ -60,6 +60,7 @@ $contactEmails = [
                 <p class="text-slate-400 mb-6 leading-relaxed">
                     <?= esc(t('footer_tagline')) ?>
                 </p>
+                <!--
                 <div class="flex items-center gap-4">
                     <a
                         href="#"
@@ -83,6 +84,7 @@ $contactEmails = [
                         <?= tg_icon('linkedin', 'w-6 h-6') ?>
                     </a>
                 </div>
+                -->
             </div>
 
             <!-- Link sections -->
@@ -109,6 +111,7 @@ $contactEmails = [
         </div>
 
         <!-- Contact section -->
+        <!--
         <div class="border-t border-slate-800 pt-12 mb-12">
             <h3 class="font-bold text-white mb-6 text-center"><?= esc(t('footer_contact_title')) ?></h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
@@ -132,6 +135,7 @@ $contactEmails = [
                 <?php endforeach; ?>
             </div>
         </div>
+        -->
 
         <!-- Bottom bar -->
         <div class="border-t border-slate-800 pt-8">
@@ -157,5 +161,21 @@ $contactEmails = [
         </div>
 
         <!-- Hosting banner -->
+        <!--
+        <div class="mt-8 pt-6 border-t border-slate-800">
+            <div class="text-center">
+                <a
+                    href="https://upsun.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-slate-300 transition-colors group"
+                >
+                    <span><?= esc(t('footer_hosted_with')) ?></span>
+                    <span class="text-purple-400 group-hover:scale-110 transition-transform inline-block">💜</span>
+                    <span><?= esc(t('footer_hosted_by')) ?> <span class="font-semibold text-slate-300">Upsun</span></span>
+                </a>
+            </div>
+        </div>
+        -->
     </div>
 </footer>

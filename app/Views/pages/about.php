@@ -59,7 +59,7 @@ $involved = [
                     </div>
                 </div>
 
-                <h1 class="text-hero font-bold text-slate-900 mb-10">
+                <h1 class="text-hero font-bold text-slate-900 mb-20">
                     <?= esc(t('about_title')) ?>
                 </h1>
                 <div class="max-w-3xl mx-auto text-left space-y-6 text-xl md:text-2xl text-slate-700 leading-relaxed">
@@ -201,7 +201,7 @@ $involved = [
                                 </div>
                                 <div>
                                     <div class="font-bold text-slate-900"><?= esc($phase['phase']) ?></div>
-                                    <div class="text-sm text-slate-600"><?= esc($phase['period']) ?></div>
+                                    <!--<div class="text-sm text-slate-600"><?= esc($phase['period']) ?></div>-->
                                 </div>
                             </div>
                             <ul class="space-y-2">
@@ -223,10 +223,11 @@ $involved = [
     <section class="section-spacing bg-linear-to-b from-slate-50 to-white">
         <div class="container-custom">
             <div class="max-w-4xl mx-auto">
+            
+                <!--
                 <h2 class="text-h2 font-bold text-slate-900 mb-12 text-center">
                     <?= esc(t('about_involved_title')) ?>
                 </h2>
-
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                     <?php foreach ($involved as $group): ?>
                         <div class="bg-white rounded-xl p-8 shadow-md border border-slate-200">
@@ -240,6 +241,7 @@ $involved = [
                         </div>
                     <?php endforeach; ?>
                 </div>
+                -->
 
                 <!-- CTA -->
                 <div class="text-center bg-slate-50 rounded-xl p-8 border border-slate-200">
@@ -257,6 +259,7 @@ $involved = [
                             <?= tg_icon('mail', 'w-5 h-5') ?>
                             <?= esc(t('about_cta_submit')) ?>
                         </a>
+                        <!--
                         <a
                             href="<?= locale_url('partners') ?>"
                             class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-lg transition-all duration-200 shadow-lg"
@@ -264,6 +267,7 @@ $involved = [
                             <?= tg_icon('users', 'w-5 h-5') ?>
                             <?= esc(t('about_cta_partner')) ?>
                         </a>
+                        -->
                     </div>
                 </div>
             </div>

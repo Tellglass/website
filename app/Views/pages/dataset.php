@@ -5,6 +5,7 @@
 <?= $this->include('partials/icons') ?>
 <?php
 $accessCards = [
+/*
     [
         'icon'    => 'github',
         'title'   => 'GitHub Dump',
@@ -16,6 +17,7 @@ $accessCards = [
         'best'    => 'Best for: Researchers, bulk analysis, offline use',
         'primary' => true,
     ],
+*/
     [
         'icon'    => 'code',
         'title'   => 'REST API',
@@ -27,6 +29,7 @@ $accessCards = [
         'best'    => 'Best for: Applications, integrations, dynamic queries',
         'primary' => false,
     ],
+/*
     [
         'icon'    => 'users',
         'title'   => 'Partner Access',
@@ -38,6 +41,7 @@ $accessCards = [
         'best'    => 'Best for: Organizations, bulk contributors, researchers',
         'primary' => false,
     ],
+*/
 ];
 
 $submissionFields = [

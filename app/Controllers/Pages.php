@@ -42,7 +42,7 @@ class Pages extends BaseController
         $newsletter   = (string) $this->request->getPost('subscribeNewsletter') !== '';
 
         $allowedInquiry = [
-            'general', 'research', 'media', 'partnership',
+            'general', 'research', 'media', // 'partnership',
             'technical', 'data_request', 'bug_report', 'other',
         ];
         $allowedUrgency = ['low', 'normal', 'high'];
@@ -108,12 +108,13 @@ class Pages extends BaseController
             ->with('contact_success', true);
     }
 
-    public function partners(): string
-    {
-        return $this->render('pages/partners', [
-            'title' => 'Partners',
-        ]);
-    }
+    // Partnerships page temporarily disabled
+    // public function partners(): string
+    // {
+    //     return $this->render('pages/partners', [
+    //         'title' => 'Partners',
+    //     ]);
+    // }
 
     public function dataset(): string
     {

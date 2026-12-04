@@ -18,7 +18,7 @@ $val     = static fn (string $key, string $default = ''): string => esc((string)
 $emails = [
     ['email' => 'hello@tellglass.org',    'label' => t('contact_email_general')],
     ['email' => 'research@tellglass.org', 'label' => t('contact_email_research')],
-    ['email' => 'partners@tellglass.org', 'label' => t('contact_email_partners')],
+    // ['email' => 'partners@tellglass.org', 'label' => t('contact_email_partners')],
     ['email' => 'press@tellglass.org',    'label' => t('contact_email_press')],
 ];
 $submitEmail = config('Tellglass')->submitEmail ?: 'submit@tellglass.org';
@@ -27,7 +27,7 @@ $inquiryTypes = [
     'general'      => t('contact_form_inquiry_type_general'),
     'research'     => t('contact_form_inquiry_type_research'),
     'media'        => t('contact_form_inquiry_type_media'),
-    'partnership'  => t('contact_form_inquiry_type_partnership'),
+    // 'partnership'  => t('contact_form_inquiry_type_partnership'),
     'technical'    => t('contact_form_inquiry_type_technical'),
     'data_request' => t('contact_form_inquiry_type_data'),
     'bug_report'   => t('contact_form_inquiry_type_bug'),
@@ -370,10 +370,12 @@ $selectedUrgency = (string) ($old['urgency'] ?? 'normal');
                             <?= tg_icon('arrow-right', 'w-4 h-4 mr-2') ?>
                             <?= esc(t('contact_faq_api')) ?>
                         </a>
+                        <!--
                         <a href="<?= locale_url('partners') ?>" class="text-amber-600 hover:text-amber-700 text-sm flex items-center">
                             <?= tg_icon('arrow-right', 'w-4 h-4 mr-2') ?>
                             <?= esc(t('contact_faq_partners')) ?>
                         </a>
+                        -->
                     </div>
                 </div>
             </div>
